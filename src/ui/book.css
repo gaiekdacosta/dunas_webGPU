@@ -1,0 +1,76 @@
+/* The book picked up from the sand: an open notebook of yellowed paper in a dark leather cover, over the dimmed view. */
+.book {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: rgba(11, 10, 8, 0.55);
+  animation: book-in 0.35s ease-out;
+}
+
+.book[hidden] {
+  display: none;
+}
+
+.book-spread {
+  /* Two pages: the text runs down the left one and on into the right. */
+  width: min(100%, 56rem);
+  height: min(80vh, 36rem);
+  box-sizing: border-box;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  column-count: 2;
+  column-gap: clamp(2.5rem, 8vw, 5.5rem);
+  column-fill: auto;
+  /* A text longer than the two pages goes on in more columns, to the right. */
+  overflow: auto;
+  border: 0.6rem solid #2a1a10; /* the cover, past the edge of the pages */
+  border-radius: 0.4rem;
+  background:
+    linear-gradient(90deg, transparent 46%, rgba(70, 45, 20, 0.28) 49.6%, rgba(40, 25, 10, 0.45) 50%, rgba(70, 45, 20, 0.28) 50.4%, transparent 54%),
+    radial-gradient(120% 90% at 50% 50%, #e9dcc0 55%, #d6c29a);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.6);
+  color: #2b2115;
+  font: 1.02rem/1.6 Georgia, 'Times New Roman', serif;
+}
+
+.book-spread h2 {
+  margin: 0 0 1rem;
+  font: italic 600 1.5rem/1.25 Georgia, 'Times New Roman', serif;
+}
+
+.book-spread p {
+  margin: 0 0 0.9rem;
+  text-indent: 1.4em;
+}
+
+.book-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(243, 233, 216, 0.75);
+}
+
+.book-hint kbd {
+  font: 600 0.75rem ui-monospace, monospace;
+  color: #f3e9d8;
+}
+
+/* A phone: one page. */
+@media (max-width: 40rem) {
+  .book-spread {
+    column-count: 1;
+    background: radial-gradient(120% 90% at 50% 50%, #e9dcc0 55%, #d6c29a);
+  }
+}
+
+@keyframes book-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book { animation: none; }
+}

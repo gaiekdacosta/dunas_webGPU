@@ -1,0 +1,207 @@
+/* Title screen: a short column in the bottom-left corner, over the running scene. */
+.start {
+  --sand: #f3e9d8;
+  --sand-dim: rgba(243, 233, 216, 0.7);
+  --sand-faint: rgba(243, 233, 216, 0.5);
+  --sun: #f2b25c;
+  --ink: #1c140a;
+  --gutter: clamp(1rem, 5vw, 4.5rem);
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  overflow-y: auto;
+  padding: var(--gutter);
+  box-sizing: border-box;
+  color: var(--sand);
+  /* Only the corner behind the text is darkened; the rest of the view stays as rendered. */
+  background: radial-gradient(130% 85% at 0% 100%, rgba(11, 10, 8, 0.85), rgba(11, 10, 8, 0.5) 45%, rgba(11, 10, 8, 0) 75%);
+}
+
+.start-panel {
+  width: min(100%, 30rem);
+}
+
+.start-panel > * {
+  animation: start-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.start-panel > :nth-child(2) { animation-delay: 0.06s; }
+.start-panel > :nth-child(n + 3) { animation-delay: 0.12s; }
+
+@keyframes start-rise {
+  from { opacity: 0; transform: translateY(0.5rem); }
+}
+
+.start h1 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(2.75rem, 8vw, 4.75rem);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
+}
+
+.start-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.start-enter {
+  padding: 0.7rem 2.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.start-enter:hover { background: #fff; }
+.start-enter:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+
+.start-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 2rem;
+}
+
+.start-presets {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* Plain words; the checked one is bright and underlined. */
+.start-presets label,
+.start-stats {
+  position: relative;
+}
+
+/* The real input covers its label: clicks and arrow keys keep their native behavior. */
+.start-presets input,
+.start-stats input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.start-presets span {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.92rem;
+  color: var(--sand-dim);
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+/* Small sun next to the preset detected for this device. */
+.start-presets .recommended span::after {
+  content: '';
+  display: inline-block;
+  width: 0.3rem;
+  height: 0.3rem;
+  margin-left: 0.3rem;
+  border-radius: 50%;
+  background: var(--sun);
+  vertical-align: 0.2em;
+}
+
+.start-presets label:hover span { color: var(--sand); }
+.start-presets input:checked + span { color: var(--sand); border-color: var(--sand); }
+.start-presets input:focus-visible + span,
+.start-stats input:focus-visible + span { outline: 2px solid var(--sun); outline-offset: 2px; border-radius: 3px; }
+
+/* Frame rate switch, set apart from the presets by a thin rule. */
+.start-stats {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--sand-faint);
+}
+
+.start-stats span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0;
+  font-size: 0.92rem;
+  color: var(--sand-dim);
+}
+
+.start-stats span::before {
+  content: '';
+  width: 1.6rem;
+  height: 0.9rem;
+  box-sizing: border-box;
+  border: 1px solid var(--sand-faint);
+  border-radius: 999px;
+  background: radial-gradient(circle at 0.45rem 50%, var(--sand-dim) 0.25rem, transparent 0.27rem);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.start-stats:hover span { color: var(--sand); }
+.start-stats input:checked + span { color: var(--sand); }
+.start-stats input:checked + span::before {
+  border-color: var(--sand);
+  background: var(--sand) radial-gradient(circle at calc(100% - 0.45rem) 50%, var(--ink) 0.25rem, transparent 0.27rem);
+}
+
+.start-hint {
+  margin: 0.4rem 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--sand-faint);
+}
+
+.start-keys,
+.start-touch {
+  margin: 1.75rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--sand-faint);
+}
+
+.start-keys kbd {
+  font: 600 0.75rem ui-monospace, monospace;
+  color: var(--sand-dim);
+}
+
+.start-touch { display: none; }
+
+.start-repo {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0;
+  font-size: 0.92rem;
+  color: var(--sand-dim);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.start-repo:hover { color: var(--sand); }
+.start-repo:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; border-radius: 3px; }
+
+/* Touch screens have no keys to explain. */
+@media (pointer: coarse) {
+  .start-keys { display: none; }
+  .start-touch { display: block; }
+}
+
+/* Narrow screens: the text takes the full width, so the dimming spans the whole bottom. */
+@media (max-width: 40rem) {
+  .start {
+    background: linear-gradient(0deg, rgba(11, 10, 8, 0.8), rgba(11, 10, 8, 0.35) 55%, rgba(11, 10, 8, 0));
+  }
+  .start-enter { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-panel > * { animation: none; }
+  .start-presets span, .start-stats span::before, .start-enter, .start-repo { transition: none; }
+}

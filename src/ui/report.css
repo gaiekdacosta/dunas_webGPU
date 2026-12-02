@@ -1,0 +1,44 @@
+/* Measurement panel (`?bench`, `?gpuinfo`): top right, clear of the frame rate readout. */
+.report {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: min(26rem, calc(100vw - 20px));
+  max-height: calc(100vh - 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  color: #f3e9d8;
+  background: rgba(11, 10, 8, 0.82);
+  border-radius: 8px;
+}
+
+.report h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.report button {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.report pre {
+  margin: 0;
+  overflow: auto;
+  font: 11px/1.45 ui-monospace, monospace;
+}
+
+.report a {
+  color: #f2b25c;
+  font-size: 0.85rem;
+}

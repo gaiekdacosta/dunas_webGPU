@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dunas</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0a08; overflow: hidden; }
+      canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+      #ui { position: fixed; inset: 0; pointer-events: none; font-family: system-ui, sans-serif; color: #f3e9d8; }
+      #ui > * { pointer-events: auto; }
+      .fallback { max-width: 34rem; margin: 12vh auto 0; padding: 2rem; line-height: 1.5; }
+      .fallback h1 { font-weight: 600; font-size: 1.5rem; }
+      .fallback code { background: #2a241c; padding: 0.1em 0.35em; border-radius: 4px; }
+      .profiler { position: fixed; left: 10px; top: 10px; margin: 0; padding: 6px 9px; font: 11px/1.45 ui-monospace, monospace;
+        color: rgba(243, 233, 216, 0.85); background: rgba(11, 10, 8, 0.45); border-radius: 6px; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="ui"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

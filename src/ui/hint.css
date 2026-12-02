@@ -1,0 +1,38 @@
+/* What the mouse does to what the player holds, and the news of a find: one faint line at the bottom of the view. */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 5vh, 3rem);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: rgba(11, 10, 8, 0.45);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(243, 233, 216, 0.75);
+  pointer-events: none;
+  animation: hint-in 0.5s 0.35s ease-out backwards; /* after the arm is up */
+}
+
+.hint kbd {
+  font: 600 0.75rem ui-monospace, monospace;
+  color: #f3e9d8;
+}
+
+.hint strong {
+  font-weight: 600;
+  color: #f2b25c;
+}
+
+@keyframes hint-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint { animation: none; }
+}

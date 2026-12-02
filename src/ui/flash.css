@@ -1,0 +1,8 @@
+/* The white that takes the view as the survivor passes out: over everything, the start screen included, until it lifts. */
+#ui > .flash {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #fff;
+  pointer-events: none;
+}
