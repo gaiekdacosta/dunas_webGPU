@@ -29,6 +29,14 @@
   color: #f2b25c;
 }
 
+/* On a touch screen the bottom belongs to the stick and the buttons. */
+@media (pointer: coarse) {
+  .hint {
+    top: clamp(0.75rem, 4vh, 2rem);
+    bottom: auto;
+  }
+}
+
 @keyframes hint-in {
   from { opacity: 0; }
 }

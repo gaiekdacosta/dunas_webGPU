@@ -1,0 +1,75 @@
+/* A phone's controls over the view: the stick under the left thumb, the buttons under the right one. */
+#ui > .touch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* the rest of the screen still drags the view */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch[hidden],
+.touch [hidden] {
+  display: none;
+}
+
+.touch-stick,
+.touch-buttons {
+  position: absolute;
+  bottom: clamp(1rem, 6vh, 2.5rem);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.touch-stick {
+  left: clamp(1rem, 5vw, 3rem);
+  width: 8rem;
+  height: 8rem;
+  border: 1px solid rgba(243, 233, 216, 0.25);
+  border-radius: 50%;
+  background: rgba(11, 10, 8, 0.3);
+}
+
+.touch-knob {
+  position: absolute;
+  inset: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: auto;
+  border-radius: 50%;
+  background: rgba(243, 233, 216, 0.55);
+  pointer-events: none;
+}
+
+.touch-buttons {
+  right: clamp(1rem, 5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.touch-buttons > div {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.touch-buttons button {
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(243, 233, 216, 0.25);
+  border-radius: 999px;
+  background: rgba(11, 10, 8, 0.45);
+  color: #f3e9d8;
+  font: 600 0.85rem system-ui, sans-serif;
+  touch-action: none;
+}
+
+.touch-buttons button:active,
+.touch-buttons button[aria-pressed='true'] {
+  border-color: #f3e9d8;
+  background: rgba(243, 233, 216, 0.85);
+  color: #1c140a;
+}

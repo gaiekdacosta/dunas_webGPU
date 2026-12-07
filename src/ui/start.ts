@@ -60,7 +60,7 @@ export function showStart(root: HTMLElement, options: StartOptions): void {
         <kbd>WASD</kbd> andar · <kbd>Mouse</kbd> olhar · <kbd>Shift</kbd> caminhar rápido ·
         <kbd>T</kbd> relógio · <kbd>Clique</kbd> bússola · <kbd>F</kbd> FPS
       </p>
-      <p class="start-touch">Arraste para olhar ao redor</p>
+      <p class="start-touch">Arraste para olhar · alavanca à esquerda para andar · botões à direita para o relógio e a bússola</p>
     </div>`;
 
   const hint = screen.querySelector<HTMLElement>('.start-hint')!;

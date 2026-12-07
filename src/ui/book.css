@@ -59,6 +59,24 @@
   color: #f3e9d8;
 }
 
+.book-close {
+  display: none;
+  flex: none;
+  min-height: 3rem;
+  padding: 0 1.6rem;
+  border: 1px solid rgba(243, 233, 216, 0.25);
+  border-radius: 999px;
+  background: rgba(11, 10, 8, 0.45);
+  color: #f3e9d8;
+  font: 600 0.85rem system-ui, sans-serif;
+}
+
+/* A touch screen: the button in place of the key. */
+@media (pointer: coarse) {
+  .book-hint { display: none; }
+  .book-close { display: block; }
+}
+
 /* A phone: one page. */
 @media (max-width: 40rem) {
   .book-spread {
