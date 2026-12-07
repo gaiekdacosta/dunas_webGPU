@@ -14,6 +14,7 @@ import { Profiler } from './gpu/profiler';
 import { skyExperiment } from './neural/sky-mlp';
 import { createRenderTargets, destroyRenderTargets, type RenderTargets } from './gpu/resources';
 import { Controls } from './input/controls';
+import { RUN_PUSH } from './input/stick';
 import { Camera, FOV } from './player/camera';
 import { HeadMotion, MAX_FOV_KICK } from './player/animation';
 import { bearingTo, dialAngle, Needle } from './player/compass';
@@ -38,6 +39,7 @@ import { ShadowsPass } from './render/shadows.pass';
 import { WildlifePass } from './render/wildlife.pass';
 import { BookView } from './ui/book';
 import { bookHint, Hint, relicHint, watchHint } from './ui/hint';
+import { TouchControls } from './ui/touch';
 import { Eagles } from './wildlife/eagles';
 import { Snakes } from './wildlife/snakes';
 import { DetailNoise } from './world/detail';
@@ -83,6 +85,8 @@ export class App {
   private armPose: ArmPose | null = null;
   private readonly arm: ArmPass;
   private hint?: Hint;
+  /** The stick and buttons of a touch screen; absent where there are keys and a mouse. */
+  private touch?: TouchControls;
   /** The golden relics of this walk, the needle that points to the nearest and the seconds the news of a find stays up. */
   private readonly relics: Relics;
   private readonly needle = new Needle();
@@ -247,6 +251,7 @@ export class App {
     this.ui.append(this.statsPanel);
     this.hint = new Hint(this.ui);
     this.bookView = new BookView(this.ui);
+    if (matchMedia('(pointer: coarse)').matches) this.touch = new TouchControls(this.ui, this.controls);
 
     if (import.meta.env.DEV) {
       const { GUI } = await import('lil-gui');
@@ -289,7 +294,8 @@ export class App {
   play(): void {
     if (!this.playing && !this.awake) this.wakingTime = 0;
     this.playing = true;
-    this.controls.lock();
+    // A touch screen looks around by dragging: a captured mouse would get in the way of the fingers.
+    if (!this.touch) this.controls.lock();
     try {
       this.sound ??= new Soundscape();
     } catch {
@@ -304,6 +310,7 @@ export class App {
     this.gui?.destroy();
     this.statsPanel.remove();
     this.hint?.remove();
+    this.touch?.remove();
     this.bookView?.remove();
     for (const pass of this.passes) pass.destroy?.();
     if (this.targets) destroyRenderTargets(this.targets);
@@ -379,7 +386,16 @@ export class App {
     else this.camera.yaw += dt * IDLE_TURN_SPEED * this.motionScale; // slow pan behind the start screen
     this.newsLeft = Math.max(this.newsLeft - dt, 0);
     const near = this.playing && this.wakingTime === null && this.book.within(this.walker.position[0], this.walker.position[2]);
-    this.hint?.show(this.bookView?.open ? '' : watchHint(this.held === 'watch', this.clock.pauseLeft) || relicHint(this.held === 'compass', this.relics.found, RELICS.count, this.newsLeft > 0) || bookHint(near));
+    const reading = this.bookView?.open ?? false;
+    const touch = this.touch !== undefined;
+    this.hint?.show(reading ? '' : watchHint(this.held === 'watch', this.clock.pauseLeft, touch) || relicHint(this.held === 'compass', this.relics.found, RELICS.count, this.newsLeft > 0, touch) || bookHint(near, touch));
+    this.touch?.show({
+      walking: this.playing && this.wakingTime === null && !down && !reading,
+      watch: this.held === 'watch',
+      compass: this.held === 'compass',
+      paused: !this.clock.running,
+      book: near || this.book.taken,
+    });
     this.controls.endFrame();
     const [x, y, z] = this.camera.position;
     // The wind is heard as it is seen: louder when a gust reaches the player.
@@ -482,13 +498,15 @@ export class App {
     const { camera, controls, walker } = this;
     const [yaw, pitch] = [camera.yaw, camera.pitch];
     camera.look(controls);
+    // On a phone the stick walks, and pushed to the rim it runs.
+    const [pushSide, pushAhead] = controls.stick;
     walker.step(
       dt,
       {
-        ahead: controls.axis('KeyS', 'KeyW'),
-        side: controls.axis('KeyA', 'KeyD'),
+        ahead: controls.axis('KeyS', 'KeyW') + pushAhead,
+        side: controls.axis('KeyA', 'KeyD') + pushSide,
         yaw: camera.yaw,
-        fast: controls.isDown('ShiftLeft') || controls.isDown('ShiftRight'),
+        fast: controls.isDown('ShiftLeft') || controls.isDown('ShiftRight') || Math.hypot(pushSide, pushAhead) >= RUN_PUSH,
       },
       this.groundAt,
       this.structures.obstacles,

@@ -436,6 +436,26 @@ texto; a história ainda vai ser escrita.
 - **Desenho**: entra no pass dos modelos avulsos como uma relíquia (parado, sem metal), sem
   mudança de shader.
 
+### Controles de toque
+
+Pedido: adaptar o jogo ao celular, que só girava a câmera.
+
+- **Quando aparecem**: só onde o ponteiro principal é o dedo (`pointer: coarse`, o mesmo teste
+  que escolhe o preset Baixo). No computador nada muda.
+- **Alavanca** no canto esquerdo (`src/ui/touch.ts`, conta em `src/input/stick.ts`): o passo
+  acompanha o quanto ela é empurrada; na borda (90% do curso) vira corrida. Zona morta de 15%.
+- **Botões** no canto direito: `Relógio`, `Bússola`, `Livro` (só com o livro ao alcance ou já
+  pego) e, com o relógio levantado, `−` `+` (um passo de 20 min por toque; segurando, repete a
+  cada 120 ms) e `Pausar`/`Retomar`. Eles alimentam o mesmo `Controls` do teclado e do mouse,
+  então as regras do jogo são as mesmas.
+- **Olhar**: arrastar o dedo em qualquer outro ponto da tela. O giro é calculado pela posição do
+  dedo, não por `movementX`, que nem todo navegador preenche no toque. No toque o mouse não é
+  capturado (pointer lock), porque a captura bloqueia os dedos.
+- **Avisos**: no toque a linha de aviso vai para o topo da tela e perde os nomes de teclas; ficam
+  só as notícias (pausa, contagem de relíquias). O livro aberto ganha um botão `Fechar`.
+- **Conferido** no Chromium com emulação de celular (toque, deitado e em pé) na GPU: andar,
+  correr, olhar com um segundo dedo, relógio, hora, pausa, bússola e livro, sem erros.
+
 ## Estruturas
 
 - **Cinco tipos**: torre ancestral em ruínas, acampamento beduíno abandonado (tendas de pelo de
@@ -752,8 +772,7 @@ executada à mão em WGSL, sem biblioteca de ML no navegador. Plano, decisões e
 
 - Bússola e relíquias foram conferidas em imagens paradas e num roteiro automático (clique, relógio,
   coleta) na GPU; o balanço da agulha e a abertura da tampa não foram vistos numa janela de navegador.
-- As relíquias encontradas não são salvas, não há tela de fim ao achar as 8 e, no toque, não há
-  como abrir a bússola.
+- As relíquias encontradas não são salvas e não há tela de fim ao achar as 8.
 - A mão com a bússola repete a malha inteira do braço (1,4 MB a mais no download).
 - De perto as relíquias são simples: a gravura do cálice e a coleira do gato são grosseiras.
 - As nuvens custam ~0,9 ms no Alto e no Ultra (2024x1024), acima do orçamento de atmosfera. No
@@ -769,8 +788,10 @@ executada à mão em WGSL, sem biblioteca de ML no navegador. Plano, decisões e
 - Os presets ainda não controlam cascatas nem alcance do LOD (seção 6 da spec): a distância de
   desenho é uma só, fixa na compilação dos shaders.
 - Depois de entrar, só dá para trocar o preset recarregando a página.
-- O relógio de pulso só abre pelo teclado (`T`): em telas de toque não há como ver nem mudar a
-  hora. A pele do braço não tem espalhamento de luz e o braço não projeta sombra no chão.
+- Os controles de toque não foram testados num celular de verdade, só na emulação do Chromium.
+  No toque não há botão para o contador de FPS (só a chave da tela inicial), a página não entra
+  em tela cheia e não pede o aparelho deitado.
+- A pele do braço não tem espalhamento de luz e o braço não projeta sombra no chão.
 - A mão é "realista" na forma e na cor por vértice, não em textura: não há poros, pelos nem mapa
   de normais, e os dedos não se mexem.
 - Os modelos do Blender não têm níveis de detalhe: de longe desenham os mesmos triângulos, e o

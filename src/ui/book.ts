@@ -33,7 +33,10 @@ export class BookView {
     const hint = document.createElement('p');
     hint.className = 'book-hint';
     hint.innerHTML = '<kbd>E</kbd> fechar · <kbd>E</kbd> abre de novo quando quiser';
-    this.element.append(spread, hint);
+    // A touch screen has no E: a button under the pages closes the book.
+    const close = Object.assign(document.createElement('button'), { type: 'button', className: 'book-close', textContent: 'Fechar' });
+    close.addEventListener('click', () => this.show(false));
+    this.element.append(spread, hint, close);
     root.append(this.element);
   }
 

@@ -54,7 +54,19 @@ npm test         # testes unitários (Vitest)
 | `E` | Pegar e ler o livro junto à bagagem |
 | `F` | Mostrar FPS e tempo de GPU por pass |
 
-No celular, arrastar o dedo gira a câmera.
+### No celular
+
+Em telas de toque aparecem controles na tela:
+
+| Toque | Ação |
+|---|---|
+| Arrastar o dedo | Olhar em volta |
+| Alavanca (canto esquerdo) | Andar; empurrada até a borda, correr |
+| `Relógio` | Levantar ou guardar o relógio de pulso |
+| `−` `+` (com o relógio) | Atrasar ou adiantar a hora; segurar repete |
+| `Pausar` (com o relógio) | Pausar o dia por 5 minutos |
+| `Bússola` | Abrir ou guardar a bússola |
+| `Livro` | Pegar o livro junto à bagagem e, depois, abri-lo de novo |
 
 ## Parâmetros de URL
 
